@@ -1,0 +1,16 @@
+name: goal_planner_app
+description: Girish Goal Planner Full App
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.0.0
+  file_picker: ^6.0.0
+  pdf: ^3.10.0
+  printing: ^5.11.0
+  path_provider: ^2.1.0
+flutter:
+  uses-material-design: true
