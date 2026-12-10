@@ -20,6 +20,9 @@ jobs:
       - run: cp /tmp/main.dart.bak lib/main.dart
       - run: cp /tmp/pubspec.yaml.bak pubspec.yaml
       - run: rm -f pubspec.lock
+      - run: |
+          grep -q "android.permission.INTERNET" android/app/src/main/AndroidManifest.xml || sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET" />\n    <application|' android/app/src/main/AndroidManifest.xml
+          cat android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
