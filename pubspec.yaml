@@ -1,16 +1,24 @@
 name: goal_planner_app
-description: Girish Goal Planner Full App
+description: "Savings Corner - Goal Planner App"
 publish_to: 'none'
 version: 1.0.0+1
+
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.4.0 <4.0.0'
+
 dependencies:
   flutter:
     sdk: flutter
-  supabase_flutter: ^2.0.0
-  file_picker: ^6.0.0
-  pdf: ^3.10.0
-  printing: ^5.11.0
-  path_provider: ^2.1.0
+  cupertino_icons: ^1.0.8
+  supabase_flutter: ^2.9.0
+  file_picker: ^8.3.0
+  pdf: ^3.11.3
+  printing: ^5.14.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
 flutter:
   uses-material-design: true
