@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
-    url: 'YOUR_SUPABASE_URL_HERE',
-    anonKey: 'YOUR_SUPABASE_ANON_KEY_HERE',
+    url: 'https://fywricwnebfzrwbpmxph.supabase.co',
+    anonKey: 'sb_publishable_HzOklE_OF6JDlp26bOaqrw_ccB54rAN',
   );
   runApp(const MyApp());
 }
@@ -65,7 +64,7 @@ class _HomePageState extends State<HomePage> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Goal Name (e.g. Bike)')),
+            TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Goal Name (e.g. Swaraa - Education)')),
             TextField(controller: targetCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Target Amount')),
           ],
         ),
@@ -83,9 +82,9 @@ class _HomePageState extends State<HomePage> {
           'current_amount': 0,
         });
         loadGoals();
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Goal Added!')));
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Goal Added!')));
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed: $e')));
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed: $e')));
       }
     }
   }
@@ -108,7 +107,7 @@ class _HomePageState extends State<HomePage> {
           : errorMsg.isNotEmpty
               ? Center(child: Padding(padding: const EdgeInsets.all(16), child: Text(errorMsg, style: const TextStyle(color: Colors.red))))
               : goals.isEmpty
-                  ? const Center(child: Text('No Goals Yet.\nTap + to Add Your First Goal!', textAlign: TextAlign.center, style: TextStyle(fontSize: 18)))
+                  ? const Center(child: Text('No Goals Yet.\nTap + Add Goal to Add Your First Goal!', textAlign: TextAlign.center, style: TextStyle(fontSize: 18)))
                   : RefreshIndicator(
                       onRefresh: loadGoals,
                       child: ListView.builder(
@@ -125,9 +124,9 @@ class _HomePageState extends State<HomePage> {
                               subtitle: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Saved: ₹$current / Target: ₹$target'),
+                                  Text('Saved: Rs $current / Target: Rs $target'),
                                   const SizedBox(height: 6),
-                                  LinearProgressIndicator(value: pct, backgroundColor: Colors.grey[300]),
+                                  LinearProgressIndicator(value: pct),
                                   Text('${(pct * 100).toStringAsFixed(0)}% Complete'),
                                 ],
                               ),
